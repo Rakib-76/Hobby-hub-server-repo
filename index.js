@@ -29,6 +29,38 @@ async function run() {
     try {
         // Connect the client to the server	(optional starting in v4.7)
         await client.connect();
+
+        const groupsCollection = client.db('groupDB').collection('groups');
+        app.get('/', (req, res) => {
+            res.send('HobbyHub server is ready')
+        })
+        app.get('/groups', async (req, res) => {
+            const groups = await groupsCollection.find().toArray();
+            res.send(groups);
+        });
+          app.get('/groups/:id', async(req,res) =>{
+            const id = req.params.id;
+            const query ={_id: new ObjectId(id)};
+            const result = await coffeesCollection.findOne(query);
+            res.send(result);
+        });
+
+
+        app.get('/featured-groups', async (req, res) => {
+            const now = new Date();
+            const groups = await groupsCollection .find() .toArray();    
+            res.send(groups);
+        });
+
+
+        app.post('/groups', async (req, res) => {
+            const newGroup = req.body;
+            console.log(newGroup);
+            const result = await groupsCollection.insertOne(newGroup);
+            res.send(result);
+        });
+
+
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
@@ -42,9 +74,10 @@ run().catch(console.dir);
 
 
 
-app.get('/', (req, res) => {
-    res.send('HobbyHub server is ready')
-})
+
+
+
+
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`)
