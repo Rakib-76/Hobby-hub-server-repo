@@ -38,17 +38,21 @@ async function run() {
             const groups = await groupsCollection.find().toArray();
             res.send(groups);
         });
-          app.get('/groups/:id', async(req,res) =>{
+        app.get('/groups/:id', async (req, res) => {
             const id = req.params.id;
-            const query ={_id: new ObjectId(id)};
-            const result = await coffeesCollection.findOne(query);
-            res.send(result);
+
+            try {
+                const group = await groupCollection.findOne({ _id: new ObjectId(id) });
+                res.send(group);
+            } catch (err) {
+                res.status(500).send({ error: 'Failed to fetch group by ID', message: err.message });
+            }
         });
 
 
         app.get('/featured-groups', async (req, res) => {
             const now = new Date();
-            const groups = await groupsCollection .find() .toArray();    
+            const groups = await groupsCollection.find().toArray();
             res.send(groups);
         });
 
