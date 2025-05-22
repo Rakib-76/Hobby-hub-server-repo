@@ -77,13 +77,7 @@ async function run() {
             const updatedCoffee = req.body;
             const updatedDoc = {
                 $set:updatedCoffee
-                // Here i want to change all form update but we can update a specific things like 
-                // const updatedDoc = {
-                // $set:{
-                //     name:updatedCoffee.name,
-                //     suppplier:updatedCoffee.supplier,
-                // }
-                // }
+              
             }
             const result = await coffeesCollection.updateOne(filter,updatedDoc,options);
             res.send(result);
