@@ -70,16 +70,16 @@ async function run() {
             res.send(result);
         });
 
-             app.put('/coffees/:id',async(req,res) =>{
+             app.put('/groups/:id',async(req,res) =>{
             const id = req.params.id;
             const filter = {_id: new ObjectId(id)};
-            // const options = {upsert:true};
-            const updatedCoffee = req.body;
+            const options = {upsert:true};
+            const updatedGroup = req.body;
             const updatedDoc = {
-                $set:updatedCoffee
+                $set:updatedGroup
               
             }
-            const result = await coffeesCollection.updateOne(filter,updatedDoc,options);
+            const result = await groupsCollection.updateOne(filter,updatedDoc,options);
             res.send(result);
 
         })
