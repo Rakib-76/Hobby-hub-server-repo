@@ -38,12 +38,22 @@ async function run() {
             const groups = await groupsCollection.find().toArray();
             res.send(groups);
         });
-       app.get('/groups/:id', async(req,res) =>{
+        app.get('/groups/:id', async (req, res) => {
             const id = req.params.id;
-            const query ={_id: new ObjectId(id)};
+            const query = { _id: new ObjectId(id) };
             const result = await groupsCollection.findOne(query);
             res.send(result);
         });
+
+        // Example Express.js API
+        app.get('/groups', (req, res) => {
+            const email = req.query.email;
+            db.query("SELECT * FROM groups WHERE creatorEmail = ?", [email], (err, results) => {
+                if (err) return res.status(500).send("Server error");
+                res.json(results);
+            });
+        });
+
 
 
         app.get('/featured-groups', async (req, res) => {
