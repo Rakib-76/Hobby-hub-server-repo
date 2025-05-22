@@ -70,6 +70,27 @@ async function run() {
             res.send(result);
         });
 
+             app.put('/coffees/:id',async(req,res) =>{
+            // const id = req.params.id;
+            const filter = {_id: new ObjectId(id)};
+            const options = {upsert:true};
+            const updatedCoffee = req.body;
+            const updatedDoc = {
+                $set:updatedCoffee
+                // Here i want to change all form update but we can update a specific things like 
+                // const updatedDoc = {
+                // $set:{
+                //     name:updatedCoffee.name,
+                //     suppplier:updatedCoffee.supplier,
+                // }
+                // }
+            }
+            const result = await coffeesCollection.updateOne(filter,updatedDoc,options);
+            res.send(result);
+
+        })
+
+
            app.delete('/groups/:id',async(req,res) =>{
             const id = req.params.id;
             const  query = {_id:new ObjectId(id)}
