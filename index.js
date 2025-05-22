@@ -3,7 +3,7 @@ const cors = require('cors');
 require('dotenv').config()
 const app = express();
 const port = process.env.PORT || 3000;
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
 
 app.use(cors());
@@ -38,15 +38,11 @@ async function run() {
             const groups = await groupsCollection.find().toArray();
             res.send(groups);
         });
-        app.get('/groups/:id', async (req, res) => {
+       app.get('/groups/:id', async(req,res) =>{
             const id = req.params.id;
-
-            try {
-                const group = await groupCollection.findOne({ _id: new ObjectId(id) });
-                res.send(group);
-            } catch (err) {
-                res.status(500).send({ error: 'Failed to fetch group by ID', message: err.message });
-            }
+            const query ={_id: new ObjectId(id)};
+            const result = await groupsCollection.findOne(query);
+            res.send(result);
         });
 
 
